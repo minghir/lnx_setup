@@ -74,3 +74,31 @@ docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
 #in browser: http://localhost:8080
 
 Pentru a verifica starea containerelor, rulează comanda `docker ps` în terminal.
+
+# TEST GITLAB
+
+Creează un proiect gol în GitLab
+Deschide http://localhost:8080 în browser.
+Apasă New project -> Create blank project.
+Pune-i numele <b>test-gitlab</b>, debifează Initialize repository with a README și apasă Create project.
+```bash
+mkdir ~/test-gitlab
+cd ~/test-gitlab
+
+git init --initial-branch=main
+git config user.name "Test GitLab"
+git config user.email "test@local.ro"
+git config http.proxy ""
+
+echo "# Test GitLab local" > README.md
+git add README.md
+git commit -m "Test initial"
+
+git remote add origin http://localhost:8080/root/test-gitlab.git
+
+docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
+
+git push -u origin main
+```
+
+
