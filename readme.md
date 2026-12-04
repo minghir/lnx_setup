@@ -74,3 +74,5 @@ docker compose up -d
 docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
 ```
 #in browser: http://localhost:8080
+
+Pentru a verifica starea containerelor, rulează comanda `docker ps` în terminal.
