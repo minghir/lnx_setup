@@ -1,9 +1,9 @@
 # GITLAB in DOCKER
-sterg pentru a porni de la zero: 
+Sterg pentru a porni de la zero (daca nu am proaspat instalat linux): 
 ```bash
 for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
 ```
-Configurează depozitul oficial Docker
+Configureaz depozitul oficial Docker
 ```bash
 sudo rm -f /etc/apt/keyrings/docker.asc /etc/apt/sources.list.d/docker.list
 sudo apt-get update
@@ -100,5 +100,7 @@ docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
 
 git push -u origin main
 ```
+User folosesc root si parola cea de mai sus 
 
-
+http://localhost:8080/root/test-gitlab
+Asta e tot.
