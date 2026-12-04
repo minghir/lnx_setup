@@ -1,23 +1,21 @@
 # GITLAB in DOCKER
-
-
-#sterg pentru a porni de la zero: 
+sterg pentru a porni de la zero: 
 ```bash
 for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
 ```
-# Configurează depozitul oficial Docker
+Configurează depozitul oficial Docker
 ```bash
 sudo rm -f /etc/apt/keyrings/docker.asc /etc/apt/sources.list.d/docker.list
 sudo apt-get update
 sudo apt-get install -y docker.io docker-compose-v2
 ```
-#1. Adaugă utilizatorul tău în grupul docker (ca să nu folosești sudo)
+Adaugă utilizatorul tău în grupul docker (ca să nu folosești sudo)
 ```bash
 sudo apt install util-linux-extra
 sudo usermod -aG docker $USER
 newgrp docker
 ```
-#2. Configurează proxy-ul pentru serviciul Docker
+Configurează proxy-ul pentru serviciul Docker
 ```bash
 sudo mkdir -p /etc/systemd/system/docker.service.d
 
@@ -34,11 +32,11 @@ sudo systemctl restart docker
 docker run hello-world
 ```
 
-# GITLAB in docker:
+ GITLAB in docker:
 ```bash
 docker --version && docker compose version
 ```
-# Pornirea GitLab în Docker Compose
+ Pornirea GitLab în Docker Compose
 ```bash
 mkdir -p ~/gitlab/{config,logs,data}
 cd ~/gitlab
@@ -65,7 +63,7 @@ services:
 EOF
 ```
 
-#Apoi pornește containerul:
+Apoi pornește containerul:
 ```bash
 docker compose up -d
 ```
