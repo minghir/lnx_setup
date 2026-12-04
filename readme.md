@@ -1,4 +1,4 @@
-#DOCKER
+# GITLAB in DOCKER
 
 
 #sterg pentru a porni de la zero: 
